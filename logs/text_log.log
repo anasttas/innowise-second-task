@@ -1,0 +1,2 @@
+18:17:38.401 [main] INFO  kharlamova.task.service.impl.TextServiceImpl - Sentences sorted by lexemes: [abc, Hello world hello., Hello again world., This is a simple test.]
+18:17:38.404 [main] INFO  kharlamova.task.service.impl.TextServiceImpl - The first and last lexemes were swapped
