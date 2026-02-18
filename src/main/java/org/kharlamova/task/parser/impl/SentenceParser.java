@@ -5,9 +5,9 @@ import org.apache.logging.log4j.Logger;
 import org.kharlamova.task.entity.TextComponent;
 import org.kharlamova.task.entity.impl.TextComponentType;
 import org.kharlamova.task.entity.impl.TextComposite;
-import org.kharlamova.task.parser.CustomParser;
+import org.kharlamova.task.parser.AbstractCustomParser;
 
-public class SentenceParser extends CustomParser {
+public class SentenceParser extends AbstractCustomParser {
     private static final Logger logger = LogManager.getLogger();
 
     private static final String LEXEME_REGEX = "\\s+";
@@ -21,7 +21,7 @@ public class SentenceParser extends CustomParser {
         for (String lexemeStr : lexemes) {
             lexemeStr = lexemeStr.trim();
 
-            if (!lexemeStr.isEmpty() && nextParser != null) {
+            if (!lexemeStr.isBlank()) {
                 TextComponent lexeme = nextParser.parse(lexemeStr);
 
                 sentence.add(lexeme);

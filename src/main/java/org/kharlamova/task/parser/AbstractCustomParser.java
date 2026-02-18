@@ -1,7 +1,7 @@
 package org.kharlamova.task.parser;
 
 
-public abstract class CustomParser implements TextParser {
+public abstract class AbstractCustomParser implements TextParser {
     protected TextParser nextParser;
 
     @Override

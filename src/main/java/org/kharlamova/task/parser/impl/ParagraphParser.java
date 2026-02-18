@@ -5,9 +5,9 @@ import org.apache.logging.log4j.Logger;
 import org.kharlamova.task.entity.TextComponent;
 import org.kharlamova.task.entity.impl.TextComponentType;
 import org.kharlamova.task.entity.impl.TextComposite;
-import org.kharlamova.task.parser.CustomParser;
+import org.kharlamova.task.parser.AbstractCustomParser;
 
-public class ParagraphParser extends CustomParser {
+public class ParagraphParser extends AbstractCustomParser {
     private static final Logger logger = LogManager.getLogger();
 
     private static final String SENTENCE_REGEX = "(?<=\\.|!|\\?)\\s+";
@@ -21,7 +21,7 @@ public class ParagraphParser extends CustomParser {
         for (String sentenceStr : sentences) {
             sentenceStr = sentenceStr.trim();
 
-            if (!sentenceStr.isEmpty() && nextParser != null) {
+            if (!sentenceStr.isBlank()) {
                 TextComponent sentence = nextParser.parse(sentenceStr);
 
                 paragraph.add(sentence);

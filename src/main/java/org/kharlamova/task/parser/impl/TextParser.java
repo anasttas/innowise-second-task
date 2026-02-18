@@ -5,9 +5,9 @@ import org.apache.logging.log4j.Logger;
 import org.kharlamova.task.entity.TextComponent;
 import org.kharlamova.task.entity.impl.TextComponentType;
 import org.kharlamova.task.entity.impl.TextComposite;
-import org.kharlamova.task.parser.CustomParser;
+import org.kharlamova.task.parser.AbstractCustomParser;
 
-public class TextParser extends CustomParser {
+public class TextParser extends AbstractCustomParser {
     private static final Logger logger = LogManager.getLogger();
 
     private static final String PARAGRAPH_REGEX = "\\n+";
@@ -21,7 +21,7 @@ public class TextParser extends CustomParser {
         for (String paragraphStr : paragraphs) {
             paragraphStr = paragraphStr.trim();
 
-            if (!paragraphStr.isEmpty() && nextParser != null) {
+            if (!paragraphStr.isBlank()) {
                 TextComponent paragraph = nextParser.parse(paragraphStr);
 
                 textComposite.add(paragraph);

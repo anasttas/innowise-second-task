@@ -6,9 +6,9 @@ import org.kharlamova.task.entity.TextComponent;
 import org.kharlamova.task.entity.impl.SymbolLeaf;
 import org.kharlamova.task.entity.impl.TextComponentType;
 import org.kharlamova.task.entity.impl.TextComposite;
-import org.kharlamova.task.parser.CustomParser;
+import org.kharlamova.task.parser.AbstractCustomParser;
 
-public class LexemeParser extends CustomParser {
+public class LexemeParser extends AbstractCustomParser {
     private static final Logger logger = LogManager.getLogger();
 
     @Override

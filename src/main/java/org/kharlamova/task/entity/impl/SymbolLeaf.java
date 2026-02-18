@@ -2,8 +2,6 @@ package org.kharlamova.task.entity.impl;
 
 import org.kharlamova.task.entity.TextComponent;
 
-import java.util.Objects;
-
 public class SymbolLeaf implements TextComponent {
     private final char symbol;
 
@@ -31,6 +29,8 @@ public class SymbolLeaf implements TextComponent {
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(symbol);
+        int result = 17;
+        result = 31 * result + symbol;
+        return result;
     }
 }

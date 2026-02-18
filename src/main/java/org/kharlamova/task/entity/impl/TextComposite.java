@@ -6,7 +6,6 @@ import org.kharlamova.task.entity.TextComponent;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class TextComposite implements TextComponent {
@@ -66,11 +65,13 @@ public class TextComposite implements TextComponent {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         TextComposite that = (TextComposite) o;
-        return Objects.equals(children, that.children) && textComponentType == that.textComponentType;
+        return children.equals(that.children) && textComponentType == that.textComponentType;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(children, textComponentType);
+        int result = children.hashCode();
+        result = 31 * result + textComponentType.hashCode();
+        return result;
     }
 }
